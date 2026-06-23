@@ -1,0 +1,145 @@
+---
+import "../styles/global.css";
+import { site } from "../data/site";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props { title?: string; description?: string; dark?: boolean; }
+const { title = `${site.name} · ${site.promise}`, description = site.intro, dark = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/img/brand/seal.png" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="en_US" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Reveal gate: ONLY hide content if this inline script runs. Same script owns a failsafe
+         that force-reveals everything, so content can never stay hidden if JS is present, and
+         if this script never runs the CSS hidden-state never applies (content shows). -->
+    <script is:inline>
+      (function () {
+        var h = document.documentElement;
+        h.classList.add("reveal-on");
+        var reveal = function () {
+          var e = document.querySelectorAll("[data-reveal]:not(.in), .reveal-media:not(.in)");
+          for (var i = 0; i < e.length; i++) e[i].classList.add("in");
+        };
+        // hard failsafe: whatever happens, reveal everything within 1.6s
+        setTimeout(reveal, 1600);
+        window.__revealAll = reveal;
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <Header dark={dark} />
+    <main id="main"><slot /></main>
+    <Footer />
+
+    <!-- Reveal + count-up: inline, no imports, so it cannot be broken by a failed module import. -->
+    <script is:inline>
+      (function () {
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var show = function (el) { el.classList.add("in"); };
+        var els = Array.prototype.slice.call(document.querySelectorAll("[data-reveal], .reveal-media"));
+
+        if (reduce) {
+          els.forEach(show);
+        } else {
+          var io = null;
+          try {
+            io = new IntersectionObserver(function (entries) {
+              entries.forEach(function (en) { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } });
+            }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+            els.forEach(function (el) { io.observe(el); });
+          } catch (e) {}
+          var check = function () {
+            var vh = window.innerHeight || document.documentElement.clientHeight;
+            els.forEach(function (el) {
+              if (el.classList.contains("in")) return;
+              if (el.getBoundingClientRect().top < vh * 0.94) show(el);
+            });
+          };
+          check();
+          window.addEventListener("scroll", check, { passive: true });
+          window.addEventListener("resize", check, { passive: true });
+          window.addEventListener("load", check);
+        }
+
+        // count-up (mono money voice)
+        var fmt = function (n, el) {
+          var pre = el.getAttribute("data-pre") || "";
+          var suf = el.getAttribute("data-suf") || "";
+          var dec = parseInt(el.getAttribute("data-dec") || "0", 10);
+          return pre + Number(n).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf;
+        };
+        var run = function (el) {
+          var target = parseFloat(el.getAttribute("data-count") || "0");
+          if (reduce) { el.textContent = fmt(target, el); return; }
+          var t0 = performance.now(), dur = 1400;
+          var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+          var step = function (now) {
+            var p = Math.min(1, (now - t0) / dur);
+            el.textContent = fmt(target * ease(p), el);
+            if (p < 1) requestAnimationFrame(step); else el.textContent = fmt(target, el);
+          };
+          requestAnimationFrame(step);
+        };
+        var counts = Array.prototype.slice.call(document.querySelectorAll("[data-count]"));
+        if (counts.length) {
+          try {
+            var cio = new IntersectionObserver(function (entries) {
+              entries.forEach(function (en) { if (en.isIntersecting) { run(en.target); cio.unobserve(en.target); } });
+            }, { threshold: 0.4 });
+            counts.forEach(function (el) { cio.observe(el); });
+          } catch (e) { counts.forEach(run); }
+          setTimeout(function () { counts.forEach(function (el) { if (el.textContent === (el.getAttribute("data-count-init") || "")) run(el); }); }, 1700);
+        }
+      })();
+    </script>
+
+    <!-- Smooth scroll: pure enhancement. If this module fails to load, content is unaffected. -->
+    <script>
+      import Lenis from "lenis";
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let lenis: any = null;
+      if (!reduce) {
+        lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+        const raf = (t: number) => { lenis.raf(t); requestAnimationFrame(raf); };
+        requestAnimationFrame(raf);
+        (window as any).__lenis = lenis;
+      }
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const id = a.getAttribute("href");
+          if (!id || id === "#") return;
+          const el = document.querySelector(id);
+          if (!el) return;
+          e.preventDefault();
+          if (lenis) lenis.scrollTo(el, { offset: -90 });
+          else el.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    </script>
+
+    <style is:global>
+      .skip { position: fixed; top: -100px; left: 1rem; z-index: 200; background: var(--color-brand); color: #fff; padding: 0.6rem 1rem; border-radius: var(--radius-sm); font-weight: 600; font-family: var(--font-display); transition: top 0.2s; }
+      .skip:focus { top: 1rem; }
+    </style>
+  </body>
+</html>

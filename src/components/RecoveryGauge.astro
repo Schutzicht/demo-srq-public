@@ -1,0 +1,124 @@
+---
+import { claims } from "../data/claims";
+const data = claims.map((c) => ({ slug: c.slug, name: c.name, low: c.upliftLow, high: c.upliftHigh }));
+---
+<div class="calc card" id="gapcalc">
+  <div class="calc-controls">
+    <span class="calc-label">1. Type of damage</span>
+    <div class="chips" role="tablist" aria-label="Claim type">
+      {data.map((c, i) => (
+        <button class={`chip ${i === 0 ? "on" : ""}`} data-slug={c.slug} data-low={c.low} data-high={c.high} role="tab" aria-selected={i === 0 ? "true" : "false"}>{c.name}</button>
+      ))}
+    </div>
+    <label class="calc-label" for="calc-offer">2. The insurer's current offer</label>
+    <div class="money">
+      <span>$</span>
+      <input id="calc-offer" type="text" inputmode="numeric" value="12,000" aria-label="Insurer offer" />
+    </div>
+    <input id="calc-range" type="range" min="1000" max="200000" step="500" value="12000" aria-label="Offer slider" />
+  </div>
+
+  <div class="calc-result">
+    <span class="calc-label">Estimated result</span>
+    <div class="bar-row">
+      <div class="bar-top"><span>Insurer's offer</span><span class="bar-v" id="r-offer">$12,000</span></div>
+      <div class="track"><div class="fill gray" id="bar-offer" style="width:60%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-top"><span>What you may actually be owed</span><span class="bar-v blue" id="r-true">$19,800</span></div>
+      <div class="track"><div class="fill blue" id="bar-true" style="width:100%"></div></div>
+    </div>
+    <div class="gap-out">
+      <span class="gap-label">Potentially left on the table</span>
+      <span class="gap-amt" id="r-gap">$7,800</span>
+    </div>
+    <a href="/contact" class="btn btn-primary full">Claim my free inspection<span class="arr">→</span></a>
+    <p class="calc-fine">Illustrative estimate based on average recovery ranges across 1,000+ Florida claims. Not a guarantee, your real figure comes from a free inspection.</p>
+  </div>
+</div>
+
+<style>
+  .calc { display: grid; grid-template-columns: 1fr; gap: 0; overflow: hidden; padding: 0; }
+  .calc-controls { padding: clamp(1.5rem, 3vw, 2.2rem); }
+  .calc-result { padding: clamp(1.5rem, 3vw, 2.2rem); background: var(--color-soft); border-top: 1px solid var(--color-line); }
+  .calc-label { display: block; font-family: var(--font-display); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.02em; color: var(--color-navy); margin-bottom: 0.7rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+  .chip { font-family: var(--font-display); font-weight: 600; font-size: 0.82rem; color: var(--color-slate); background: #fff; border: 1px solid var(--color-line-strong); border-radius: var(--radius-pill); padding: 0.45rem 0.85rem; cursor: pointer; transition: all 0.2s var(--ease-out); }
+  .chip:hover { border-color: var(--color-brand); color: var(--color-brand); }
+  .chip.on { background: var(--color-brand); border-color: var(--color-brand); color: #fff; }
+  .money { display: flex; align-items: center; gap: 0.3rem; background: #fff; border: 1px solid var(--color-line-strong); border-radius: var(--radius-md); padding: 0 1.1rem; max-width: 260px; transition: border-color 0.2s, box-shadow 0.2s; }
+  .money:focus-within { border-color: var(--color-brand); box-shadow: 0 0 0 3px rgba(23,99,214,0.12); }
+  .money span { color: var(--color-muted); font-size: 1.2rem; font-weight: 700; font-family: var(--font-display); }
+  .money input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; color: var(--color-navy); padding: 0.7rem 0.2rem; }
+  #calc-range { width: 100%; max-width: 320px; margin-top: 0.9rem; accent-color: var(--color-brand); }
+
+  .bar-row { margin-bottom: 1.1rem; }
+  .bar-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.4rem; }
+  .bar-top span:first-child { font-size: 0.9rem; color: var(--color-slate); }
+  .bar-v { font-family: var(--font-display); font-weight: 700; color: var(--color-navy); }
+  .bar-v.blue { color: var(--color-brand); }
+  .track { height: 12px; background: #fff; border: 1px solid var(--color-line); border-radius: 999px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 999px; transition: width 0.6s var(--ease-out); }
+  .fill.gray { background: var(--color-line-strong); }
+  .fill.blue { background: linear-gradient(90deg, var(--color-brand), var(--color-brand-bright)); }
+  .gap-out { display: flex; flex-direction: column; gap: 0.2rem; background: var(--color-money-soft); border: 1px solid #bfe6cf; border-radius: var(--radius-md); padding: 1rem 1.2rem; margin: 1.3rem 0 1.4rem; }
+  .gap-label { font-family: var(--font-display); font-weight: 600; font-size: 0.8rem; color: #137a44; }
+  .gap-amt { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.9rem, 5vw, 2.6rem); color: var(--color-money); line-height: 1; }
+  .full { width: 100%; }
+  .calc-fine { margin-top: 1rem; font-size: 0.76rem; color: var(--color-muted); line-height: 1.5; }
+
+  @media (min-width: 860px) { .calc { grid-template-columns: 1fr 1fr; } .calc-result { border-top: none; border-left: 1px solid var(--color-line); } }
+</style>
+
+<script define:vars={{ data }}>
+  const MAP = {};
+  data.forEach((c) => (MAP[c.slug] = [c.low, c.high]));
+  let slug = data[0].slug;
+  const root = document.getElementById("gapcalc");
+  const fmt = (n) => "$" + Math.round(n).toLocaleString("en-US");
+  const offerIn = document.getElementById("calc-offer");
+  const range = document.getElementById("calc-range");
+  const rOffer = document.getElementById("r-offer");
+  const rTrue = document.getElementById("r-true");
+  const rGap = document.getElementById("r-gap");
+  const barOffer = document.getElementById("bar-offer");
+  const barTrue = document.getElementById("bar-true");
+
+  const parse = () => { const v = parseInt((offerIn.value || "0").replace(/[^0-9]/g, ""), 10); return isNaN(v) ? 0 : v; };
+
+  let disp = { trueVal: 0, gap: 0 };
+  function animate(tTrue, tGap, offer) {
+    const start = { ...disp }, t0 = performance.now(), dur = 550;
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    function step(now) {
+      const p = Math.min(1, (now - t0) / dur), e = ease(p);
+      rTrue.textContent = fmt(start.trueVal + (tTrue - start.trueVal) * e);
+      rGap.textContent = fmt(start.gap + (tGap - start.gap) * e);
+      if (p < 1) requestAnimationFrame(step); else disp = { trueVal: tTrue, gap: tGap };
+    }
+    rOffer.textContent = fmt(offer);
+    requestAnimationFrame(step);
+  }
+
+  function recalc() {
+    const offer = parse();
+    const [low, high] = MAP[slug] || [0.4, 0.8];
+    const factor = (low + high) / 2;
+    const trueVal = offer * (1 + factor);
+    const gap = trueVal - offer;
+    barOffer.style.width = Math.max(6, (trueVal > 0 ? offer / trueVal : 0) * 100) + "%";
+    barTrue.style.width = "100%";
+    animate(trueVal, gap, offer);
+  }
+
+  const sync = () => { const v = parse(); offerIn.value = v ? v.toLocaleString("en-US") : ""; range.value = String(Math.min(200000, Math.max(1000, v || 1000))); };
+  offerIn.addEventListener("input", () => { sync(); recalc(); });
+  range.addEventListener("input", () => { offerIn.value = parseInt(range.value, 10).toLocaleString("en-US"); recalc(); });
+  root.querySelector(".chips").addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip"); if (!btn) return;
+    slug = btn.dataset.slug;
+    root.querySelectorAll(".chip").forEach((c) => { c.classList.toggle("on", c === btn); c.setAttribute("aria-selected", c === btn ? "true" : "false"); });
+    recalc();
+  });
+  recalc();
+</script>

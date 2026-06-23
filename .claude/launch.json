@@ -1,0 +1,5 @@
+{
+  "configurations": [
+    { "name": "SRQ", "type": "node-terminal", "request": "launch", "command": "npm run dev", "cwd": "${workspaceFolder}", "port": 4409 }
+  ]
+}

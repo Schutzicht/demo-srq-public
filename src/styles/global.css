@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/* ============================================================
+   SRQ Public Adjusters — light, professional, trust-driven.
+   Blue + white, photo-forward, reassuring. On-brand with the
+   real SRQ logo. Plus Jakarta Sans (display) + Inter (body).
+   ============================================================ */
+
+@theme {
+  /* Brand blue (from the SRQ logo) */
+  --color-brand: #1763d6;
+  --color-brand-bright: #2f8cff;
+  --color-brand-deep: #0e4bb0;
+  --color-brand-soft: #eaf2ff;
+
+  /* Ink / text */
+  --color-navy: #0c2747;       /* headings */
+  --color-ink: #15233a;
+  --color-slate: #4b5a70;      /* body */
+  --color-muted: #7c8aa0;      /* secondary */
+
+  /* Surfaces */
+  --color-paper: #ffffff;
+  --color-soft: #f3f7fd;       /* light blue-gray section bg */
+  --color-soft-2: #e9f1fb;
+  --color-line: #e2e9f3;
+  --color-line-strong: #d2dcec;
+
+  /* Semantic */
+  --color-money: #1f9d57;      /* recovered amounts */
+  --color-money-soft: #e7f6ee;
+  --color-star: #f5a623;       /* rating stars only */
+
+  --font-display: "Plus Jakarta Sans", "Helvetica Neue", system-ui, sans-serif;
+  --font-sans: "Inter", "Helvetica Neue", system-ui, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.3, 0.5, 1);
+
+  --shadow-sm: 0 1px 2px rgba(12, 39, 71, 0.05), 0 6px 16px -10px rgba(12, 39, 71, 0.18);
+  --shadow-md: 0 2px 6px rgba(12, 39, 71, 0.06), 0 20px 44px -22px rgba(12, 39, 71, 0.28);
+  --shadow-lg: 0 30px 70px -30px rgba(12, 39, 71, 0.4);
+  --shadow-blue: 0 14px 30px -12px rgba(23, 99, 214, 0.5);
+}
+
+@layer base {
+  :root { color-scheme: light; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: hidden; scroll-behavior: smooth; }
+  body {
+    background: var(--color-paper); color: var(--color-ink);
+    font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.65;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  ::selection { background: var(--color-brand); color: #fff; }
+  a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3, h4 { font-family: var(--font-display); color: var(--color-navy); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 2.5rem); }
+  .measure { max-width: 62ch; }
+
+  /* Fluid type */
+  .t-hero { font-size: clamp(2.5rem, 5.6vw, 4.4rem); line-height: 1.04; letter-spacing: -0.03em; }
+  .t-h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.08; letter-spacing: -0.025em; }
+  .t-h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.12; letter-spacing: -0.02em; }
+  .t-h3 { font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.2; letter-spacing: -0.01em; }
+  .t-lead { font-family: var(--font-sans); font-size: clamp(1.08rem, 1.5vw, 1.28rem); line-height: 1.6; color: var(--color-slate); }
+  .t-small { font-size: 0.9rem; line-height: 1.55; color: var(--color-slate); }
+
+  .eyebrow { font-family: var(--font-display); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-brand); display: inline-flex; align-items: center; gap: 0.5rem; }
+  .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--color-brand); border-radius: 2px; }
+  .eyebrow.center::before { display: none; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; font-family: var(--font-display); font-weight: 600; font-size: 1rem; padding: 0.95rem 1.65rem; border-radius: var(--radius-pill); cursor: pointer; border: 1px solid transparent; transition: transform 0.25s var(--ease-out), background 0.25s, box-shadow 0.25s, color 0.25s, border-color 0.25s; }
+  .btn .arr { transition: transform 0.25s var(--ease-out); }
+  .btn:hover .arr { transform: translateX(3px); }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--color-brand); color: #fff; box-shadow: var(--shadow-blue); }
+  .btn-primary:hover { background: var(--color-brand-deep); transform: translateY(-2px); }
+  .btn-white { background: #fff; color: var(--color-brand); box-shadow: var(--shadow-sm); }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .btn-ghost { background: transparent; color: var(--color-navy); border-color: var(--color-line-strong); }
+  .btn-ghost:hover { border-color: var(--color-brand); color: var(--color-brand); transform: translateY(-2px); }
+  .btn-ghost-light { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.4); }
+  .btn-ghost-light:hover { background: rgba(255,255,255,0.18); border-color: #fff; transform: translateY(-2px); }
+
+  .link { color: var(--color-brand); font-weight: 600; background-image: linear-gradient(var(--color-brand), var(--color-brand)); background-size: 0% 1.5px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 0.3s var(--ease-out); }
+  .link:hover { background-size: 100% 1.5px; }
+
+  .card { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s; }
+  .card-hover:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--color-brand-soft); }
+
+  .pill-badge { display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; color: var(--color-navy); background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-pill); padding: 0.5rem 0.95rem; box-shadow: var(--shadow-sm); }
+  .pill-badge svg { width: 16px; height: 16px; color: var(--color-brand); }
+
+  /* Reveal — visible by default; hidden state only under .reveal-on (inline script owns failsafe) */
+  .reveal-on [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity 0.65s var(--ease-out) var(--d, 0s), transform 0.65s var(--ease-out) var(--d, 0s); will-change: opacity, transform; }
+  .reveal-on [data-reveal].in { opacity: 1; transform: none; }
+  .reveal-media { overflow: hidden; }
+  .reveal-on .reveal-media > img { transform: scale(1.06); transition: transform 1.2s var(--ease-out); }
+  .reveal-on .reveal-media.in > img { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], .reveal-media > img { opacity: 1 !important; transform: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}

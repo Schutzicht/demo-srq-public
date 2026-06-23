@@ -1,0 +1,60 @@
+---
+import { site, nav } from "../data/site";
+import { claims } from "../data/claims";
+import Logo from "./Logo.astro";
+---
+<footer class="ft">
+  <div class="wrap ft-top">
+    <div class="brandcol">
+      <Logo light height={44} />
+      <p class="tag">{site.intro}</p>
+      <div class="badges">
+        <span class="b">Licensed &amp; Bonded</span>
+        <span class="b">FAPIA Member</span>
+        <span class="b">BBB Accredited</span>
+      </div>
+    </div>
+    <div class="col">
+      <h4>Company</h4>
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      <a href="/contact">Contact</a>
+    </div>
+    <div class="col">
+      <h4>Top claims</h4>
+      {claims.slice(0, 6).map((c) => <a href={`/claims#${c.slug}`}>{c.name}</a>)}
+    </div>
+    <div class="col contact">
+      <h4>Talk to us</h4>
+      <a href={site.phoneHref} class="big">{site.phone}</a>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <p>{site.address}</p>
+      <p>{site.hours}</p>
+    </div>
+  </div>
+  <div class="wrap ft-bottom">
+    <span>© 2026 {site.name}. All rights reserved.</span>
+    <span class="demo">Demo concept by <a href="https://agensea.nl" target="_blank" rel="noopener">Agensea</a>, not the live site.</span>
+  </div>
+</footer>
+
+<style>
+  .ft { background: var(--color-navy); color: rgba(255,255,255,0.72); padding-top: clamp(3.5rem, 7vw, 5rem); }
+  .ft-top { display: grid; grid-template-columns: 1fr; gap: 2.6rem; padding-bottom: 2.8rem; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .brandcol { max-width: 420px; }
+  .tag { margin-top: 1.2rem; font-size: 0.95rem; line-height: 1.6; color: rgba(255,255,255,0.6); }
+  .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.3rem; }
+  .b { font-family: var(--font-display); font-weight: 600; font-size: 0.72rem; padding: 0.4rem 0.8rem; border-radius: var(--radius-pill); border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.85); }
+  .col { display: flex; flex-direction: column; gap: 0.6rem; }
+  .col h4 { font-family: var(--font-display); font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-brand-bright); margin-bottom: 0.4rem; font-weight: 700; }
+  .col a { color: rgba(255,255,255,0.7); font-size: 0.93rem; width: fit-content; transition: color 0.2s; }
+  .col a:hover { color: #fff; }
+  .contact .big { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; color: #fff; }
+  .contact .big:hover { color: var(--color-brand-bright); }
+  .contact p { color: rgba(255,255,255,0.55); font-size: 0.88rem; }
+  .ft-bottom { display: flex; flex-direction: column; gap: 0.4rem; padding-top: 1.5rem; padding-bottom: 2.2rem; font-size: 0.82rem; color: rgba(255,255,255,0.45); }
+  .ft-bottom .demo a { color: var(--color-brand-bright); }
+  @media (min-width: 760px) {
+    .ft-top { grid-template-columns: 1.7fr 1fr 1fr 1.3fr; gap: 2rem; }
+    .ft-bottom { flex-direction: row; justify-content: space-between; align-items: center; }
+  }
+</style>
